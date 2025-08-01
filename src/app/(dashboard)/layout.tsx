@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -45,6 +46,11 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const [year, setYear] = React.useState(new Date().getFullYear());
+
+  React.useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   const navItems = [
     { href: '/dashboard', label: 'Dashboard', icon: Home },
@@ -90,7 +96,7 @@ export default function DashboardLayout({
         </SidebarContent>
         <SidebarFooter>
           <p className="text-xs text-sidebar-foreground/50 group-data-[collapsible=icon]:hidden">
-            © {new Date().getFullYear()} SVR Service
+            © {year} SVR Service
           </p>
         </SidebarFooter>
       </Sidebar>
