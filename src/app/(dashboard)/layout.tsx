@@ -46,7 +46,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const [year, setYear] = React.useState(new Date().getFullYear());
+  const [year, setYear] = React.useState<number | null>(null);
 
   React.useEffect(() => {
     setYear(new Date().getFullYear());
@@ -95,9 +95,9 @@ export default function DashboardLayout({
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
-          <p className="text-xs text-sidebar-foreground/50 group-data-[collapsible=icon]:hidden">
+          {year && <p className="text-xs text-sidebar-foreground/50 group-data-[collapsible=icon]:hidden">
             © {year} SVR Service
-          </p>
+          </p>}
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
