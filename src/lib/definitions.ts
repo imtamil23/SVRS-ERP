@@ -14,8 +14,8 @@ export const ConsignmentSchema = z.object({
   senderPhone: z.string().regex(/^\d{10}$/, "Invalid phone number"),
   receiverName: z.string().min(2, "Receiver name is required"),
   receiverPhone: z.string().regex(/^\d{10}$/, "Invalid phone number"),
-  fromLocation: z.enum(locations, { required_error: "From location is required." }),
-  toLocation: z.enum(locations, { required_error: "To location is required." }),
+  fromLocation: z.enum(locations, { required_error: "Please select a 'From' location." }),
+  toLocation: z.enum(locations, { required_error: "Please select a 'To' location." }),
   description: z.string().min(1, "Description is required"),
   quantity: z.coerce.number().min(1, "Quantity must be at least 1"),
   weight: z.coerce.number().min(0.1, "Weight must be at least 0.1"),
@@ -29,6 +29,4 @@ export type ConsignmentWithId = Consignment & {
   id: string;
   createdAt: Date;
   status: 'Pending' | 'In Transit' | 'Delivered' | 'Cancelled';
-  senderAddress: string,
-  receiverAddress: string,
 };
