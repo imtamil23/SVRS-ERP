@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -21,8 +22,9 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { locations } from '@/lib/definitions';
+import { locations as initialLocations } from '@/lib/definitions';
 import { Edit, Trash, PlusCircle } from 'lucide-react';
+import { useState } from 'react';
 
 const fares = [
   { from: 'Dharmapuri', to: 'Bengaluru', fare: 500 },
@@ -32,6 +34,18 @@ const fares = [
 ];
 
 export default function AdminPage() {
+  const [places, setPlaces] = useState([...initialLocations]);
+  const [newPlace, setNewPlace] = useState('');
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const handleAddPlace = () => {
+    if (newPlace.trim() && !places.includes(newPlace.trim())) {
+      setPlaces([...places, newPlace.trim()]);
+      setNewPlace('');
+      setIsDialogOpen(false);
+    }
+  };
+
   return (
     <Tabs defaultValue="places">
       <TabsList className="grid w-full grid-cols-2">
@@ -40,9 +54,9 @@ export default function AdminPage() {
       </TabsList>
       <TabsContent value="places">
         <div className="mt-4 flex justify-end">
-          <Dialog>
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button>
+              <Button onClick={() => setIsDialogOpen(true)}>
                 <PlusCircle className="mr-2 h-4 w-4" /> Add New Place
               </Button>
             </DialogTrigger>
@@ -56,11 +70,17 @@ export default function AdminPage() {
               <div className="grid gap-4 py-4">
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="name" className="text-right">Place Name</Label>
-                  <Input id="name" defaultValue="Coimbatore" className="col-span-3" />
+                  <Input
+                    id="name"
+                    value={newPlace}
+                    onChange={(e) => setNewPlace(e.target.value)}
+                    className="col-span-3"
+                    placeholder="e.g., Coimbatore"
+                  />
                 </div>
               </div>
               <DialogFooter>
-                <Button type="submit">Save changes</Button>
+                <Button onClick={handleAddPlace}>Add Place</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
@@ -73,7 +93,7 @@ export default function AdminPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {locations.map((place) => (
+            {places.map((place) => (
               <TableRow key={place}>
                 <TableCell className="font-medium">{place}</TableCell>
                 <TableCell className="text-right space-x-2">
