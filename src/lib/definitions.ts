@@ -11,10 +11,8 @@ export const locations = [
 
 export const ConsignmentSchema = z.object({
   senderName: z.string().min(2, "Sender name is required"),
-  senderAddress: z.string().min(5, "Sender address is required"),
   senderPhone: z.string().regex(/^\d{10}$/, "Invalid phone number"),
   receiverName: z.string().min(2, "Receiver name is required"),
-  receiverAddress: z.string().min(5, "Receiver address is required"),
   receiverPhone: z.string().regex(/^\d{10}$/, "Invalid phone number"),
   fromLocation: z.enum(locations),
   toLocation: z.enum(locations),
@@ -31,4 +29,6 @@ export type ConsignmentWithId = Consignment & {
   id: string;
   createdAt: Date;
   status: 'Pending' | 'In Transit' | 'Delivered' | 'Cancelled';
+  senderAddress: string,
+  receiverAddress: string,
 };

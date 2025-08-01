@@ -39,10 +39,8 @@ export default function NewGoodsPage() {
     resolver: zodResolver(ConsignmentSchema),
     defaultValues: {
       senderName: '',
-      senderAddress: '',
       senderPhone: '',
       receiverName: '',
-      receiverAddress: '',
       receiverPhone: '',
       fromLocation: 'Dharmapuri',
       toLocation: 'Bengaluru',
@@ -98,12 +96,10 @@ export default function NewGoodsPage() {
               <CardContent className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-4">
                   <FormField control={form.control} name="senderName" render={({ field }) => (<FormItem><FormLabel>Sender Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-                  <FormField control={form.control} name="senderAddress" render={({ field }) => (<FormItem><FormLabel>Sender Address</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
                   <FormField control={form.control} name="senderPhone" render={({ field }) => (<FormItem><FormLabel>Sender Phone</FormLabel><FormControl><Input type="tel" {...field} /></FormControl><FormMessage /></FormItem>)} />
                 </div>
                 <div className="space-y-4">
                   <FormField control={form.control} name="receiverName" render={({ field }) => (<FormItem><FormLabel>Receiver Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-                  <FormField control={form.control} name="receiverAddress" render={({ field }) => (<FormItem><FormLabel>Receiver Address</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
                   <FormField control={form.control} name="receiverPhone" render={({ field }) => (<FormItem><FormLabel>Receiver Phone</FormLabel><FormControl><Input type="tel" {...field} /></FormControl><FormMessage /></FormItem>)} />
                 </div>
               </CardContent>
