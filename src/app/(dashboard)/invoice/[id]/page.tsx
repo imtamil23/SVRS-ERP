@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useParams } from 'next/navigation';
@@ -11,7 +12,7 @@ import { useEffect, useState } from 'react';
 export default function InvoicePage() {
   const params = useParams();
   const trackingId = params.id as string;
-  const [currentDate, setCurrentDate] = useState('');
+  const [currentDate, setCurrentDate] = useState<string | null>(null);
 
   useEffect(() => {
     setCurrentDate(new Date().toLocaleDateString());
@@ -54,7 +55,7 @@ export default function InvoicePage() {
                     <div className="text-right">
                         <h2 className="text-3xl font-bold font-headline">INVOICE</h2>
                         <p className="text-muted-foreground"># {trackingId}</p>
-                        <p>Date: {currentDate}</p>
+                        {currentDate && <p>Date: {currentDate}</p>}
                     </div>
                 </div>
             </CardHeader>
