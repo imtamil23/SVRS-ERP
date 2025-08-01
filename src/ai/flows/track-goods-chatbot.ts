@@ -24,19 +24,31 @@ const TrackGoodsOutputSchema = z.object({
 export type TrackGoodsOutput = z.infer<typeof TrackGoodsOutputSchema>;
 
 // Define a tool to fetch the goods transition details
-const getGoodsTransitionDetails = ai.defineTool({
-  name: 'getGoodsTransitionDetails',
-  description: 'Returns the current transition details of goods based on the tracking number.',
-  inputSchema: z.object({
-    trackingNumber: z.string().describe('The tracking number of the goods.'),
-  }),
-  outputSchema: z.object({
-    currentLocation: z.string().describe('The current location of the goods.'),
-    status: z.string().describe('The current status of the goods (e.g., in transit, delivered).'),
-    vehicleDetails: z.string().describe('The vehicle details currently transporting the goods.'),
-  }),
+const getGoodsTransitionDetails = ai.defineTool(
+  {
+    name: 'getGoodsTransitionDetails',
+    description:
+      'Returns the current transition details of goods based on the tracking number.',
+    inputSchema: z.object({
+      trackingNumber: z.string().describe('The tracking number of the goods.'),
+    }),
+    outputSchema: z.object({
+      currentLocation: z
+        .string()
+        .describe('The current location of the goods.'),
+      status: z
+        .string()
+        .describe(
+          'The current status of the goods (e.g., in transit, delivered).'
+        ),
+      vehicleDetails: z
+        .string()
+        .describe(
+          'The vehicle details currently transporting the goods.'
+        ),
+    }),
+  },
   async (input) => {
-    // TODO: Replace with actual implementation to fetch data from the database or external service
     // This is a placeholder implementation
     const trackingInfo = {
       currentLocation: 'Dharmapuri',
@@ -44,8 +56,8 @@ const getGoodsTransitionDetails = ai.defineTool({
       vehicleDetails: 'TN27 1234',
     };
     return trackingInfo;
-  },
-});
+  }
+);
 
 const trackGoodsPrompt = ai.definePrompt({
   name: 'trackGoodsPrompt',
