@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useEffect, useActionState, useRef } from 'react';
+import { useActionState, useEffect, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
@@ -77,17 +77,12 @@ export default function NewGoodsPage() {
         }
     }
   }, [state, router, toast, form]);
-  
-  const onFormSubmit = () => {
-    formRef.current?.requestSubmit();
-  }
 
   return (
     <Form {...form}>
       <form
         ref={formRef} 
         action={formAction} 
-        onSubmit={form.handleSubmit(() => formAction(new FormData(formRef.current!)))}
         className="space-y-8"
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -137,9 +132,9 @@ export default function NewGoodsPage() {
                           {locations.map((l) => (
                             <FormItem key={l} className="flex items-center space-x-2 space-y-0">
                               <FormControl>
-                                <RadioGroupItem value={l} />
+                                <RadioGroupItem value={l} id={`from_${l}`} />
                               </FormControl>
-                              <FormLabel className="font-normal">{l}</FormLabel>
+                              <FormLabel htmlFor={`from_${l}`} className="font-normal">{l}</FormLabel>
                             </FormItem>
                           ))}
                         </RadioGroup>
@@ -163,9 +158,9 @@ export default function NewGoodsPage() {
                           {locations.map((l) => (
                             <FormItem key={l} className="flex items-center space-x-2 space-y-0">
                               <FormControl>
-                                <RadioGroupItem value={l} />
+                                <RadioGroupItem value={l} id={`to_${l}`} />
                               </FormControl>
-                              <FormLabel className="font-normal">{l}</FormLabel>
+                              <FormLabel htmlFor={`to_${l}`} className="font-normal">{l}</FormLabel>
                             </FormItem>
                           ))}
                         </RadioGroup>
