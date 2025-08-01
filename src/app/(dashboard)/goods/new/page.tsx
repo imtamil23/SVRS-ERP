@@ -1,8 +1,7 @@
 
 'use client';
 
-import { useEffect } from 'react';
-import { useActionState } from 'react';
+import { useEffect, useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
@@ -115,7 +114,7 @@ export default function NewGoodsPage() {
                 <Separator />
                 <div className="flex justify-between items-center text-lg font-bold">
                   <span>Total (₹)</span>
-                  <span>{((form.watch('price') || 0) + (form.watch('deliveryCharge') || 0)).toFixed(2)}</span>
+                  <span>{(Number(form.watch('price') || 0) + Number(form.watch('deliveryCharge') || 0)).toFixed(2)}</span>
                 </div>
                 <SubmitButton />
               </CardContent>
