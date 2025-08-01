@@ -1,8 +1,8 @@
 
 'use client';
 
-import { useEffect, useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
+import { useEffect } from 'react';
+import { useActionState, useFormStatus } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -24,7 +24,7 @@ function SubmitButton() {
   return (
     <Button type="submit" disabled={pending} className="w-full">
       {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileText className="mr-2 h-4 w-4" />}
-      Generate Invoice
+      Print receipt with barcode
     </Button>
   );
 }
@@ -47,7 +47,7 @@ export default function NewGoodsPage() {
       toLocation: 'Bengaluru',
       description: '',
       quantity: 1,
-      weight: 0,
+      weight: 0.1,
       price: 0,
       deliveryCharge: 0,
     },
@@ -114,7 +114,7 @@ export default function NewGoodsPage() {
                 <Separator />
                 <div className="flex justify-between items-center text-lg font-bold">
                   <span>Total (₹)</span>
-                  <span>{(Number(form.watch('price') || 0) + Number(form.watch('deliveryCharge') || 0)).toFixed(2)}</span>
+                  <span>{(Number(form.watch('price')) + Number(form.watch('deliveryCharge'))).toFixed(2)}</span>
                 </div>
                 <SubmitButton />
               </CardContent>
