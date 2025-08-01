@@ -6,10 +6,16 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Barcode, Printer, MapPin, Phone } from 'lucide-react';
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 
 export default function InvoicePage() {
   const params = useParams();
   const trackingId = params.id as string;
+  const [currentDate, setCurrentDate] = useState('');
+
+  useEffect(() => {
+    setCurrentDate(new Date().toLocaleDateString());
+  }, []);
 
   const handlePrint = () => {
     window.print();
@@ -23,7 +29,6 @@ export default function InvoicePage() {
       { description: 'Electronic Components', qty: 5, weight: 15, price: 5000 },
     ],
     deliveryCharge: 350,
-    date: new Date().toLocaleDateString(),
   };
 
   const total = invoice.items.reduce((sum, item) => sum + item.price, 0) + invoice.deliveryCharge;
@@ -49,7 +54,7 @@ export default function InvoicePage() {
                     <div className="text-right">
                         <h2 className="text-3xl font-bold font-headline">INVOICE</h2>
                         <p className="text-muted-foreground"># {trackingId}</p>
-                        <p>Date: {invoice.date}</p>
+                        <p>Date: {currentDate}</p>
                     </div>
                 </div>
             </CardHeader>
