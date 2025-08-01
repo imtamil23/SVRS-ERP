@@ -2,6 +2,7 @@
 'use client';
 
 import { useEffect, useActionState, useRef } from 'react';
+import { useFormStatus } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -19,7 +20,7 @@ import { Separator } from '@/components/ui/separator';
 import { FileText, Loader2 } from 'lucide-react';
 
 function SubmitButton() {
-  const { pending } = useActionState()[0];
+  const { pending } = useFormStatus();
   return (
     <Button type="submit" disabled={pending} className="w-full">
       {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileText className="mr-2 h-4 w-4" />}
