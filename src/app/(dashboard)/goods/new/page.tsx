@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 import { FileText, Loader2 } from 'lucide-react';
@@ -121,8 +121,58 @@ export default function NewGoodsPage() {
             <Card>
               <CardHeader><CardTitle>Route & Charges</CardTitle></CardHeader>
               <CardContent className="space-y-4">
-                <FormField control={form.control} name="fromLocation" render={({ field }) => (<FormItem><FormLabel>From</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl><SelectContent>{locations.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="toLocation" render={({ field }) => (<FormItem><FormLabel>To</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl><SelectContent>{locations.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>)} />
+                <FormField
+                  control={form.control}
+                  name="fromLocation"
+                  render={({ field }) => (
+                    <FormItem className="space-y-3">
+                      <FormLabel>From</FormLabel>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                          className="grid grid-cols-2 gap-2"
+                        >
+                          {locations.map((l) => (
+                            <FormItem key={l} className="flex items-center space-x-2 space-y-0">
+                              <FormControl>
+                                <RadioGroupItem value={l} />
+                              </FormControl>
+                              <FormLabel className="font-normal">{l}</FormLabel>
+                            </FormItem>
+                          ))}
+                        </RadioGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="toLocation"
+                  render={({ field }) => (
+                    <FormItem className="space-y-3">
+                      <FormLabel>To</FormLabel>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                          className="grid grid-cols-2 gap-2"
+                        >
+                          {locations.map((l) => (
+                            <FormItem key={l} className="flex items-center space-x-2 space-y-0">
+                              <FormControl>
+                                <RadioGroupItem value={l} />
+                              </FormControl>
+                              <FormLabel className="font-normal">{l}</FormLabel>
+                            </FormItem>
+                          ))}
+                        </RadioGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <Separator />
                 <FormField control={form.control} name="price" render={({ field }) => (<FormItem><FormLabel>Goods Price (₹)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
                 <FormField control={form.control} name="deliveryCharge" render={({ field }) => (<FormItem><FormLabel>Delivery Charge (₹)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
