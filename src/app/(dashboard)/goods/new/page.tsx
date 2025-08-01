@@ -1,8 +1,8 @@
 
 'use client';
 
-import { useActionState, useEffect, useRef } from 'react';
-import { useFormStatus } from 'react-dom';
+import { useEffect, useRef, useState } from 'react';
+import { useFormState, useFormStatus } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -33,7 +33,7 @@ export default function NewGoodsPage() {
   const router = useRouter();
   const { toast } = useToast();
   
-  const [state, formAction] = useActionState(createConsignmentAction, { success: false, message: null, errors: undefined });
+  const [state, formAction] = useFormState(createConsignmentAction, { success: false, message: null, errors: undefined });
   const formRef = useRef<HTMLFormElement>(null);
 
   const form = useForm<z.infer<typeof ConsignmentSchema>>({
@@ -43,15 +43,21 @@ export default function NewGoodsPage() {
       senderPhone: '',
       receiverName: '',
       receiverPhone: '',
-      fromLocation: 'Dharmapuri',
-      toLocation: 'Bengaluru',
+      fromLocation: undefined,
+      toLocation: undefined,
       description: '',
       quantity: 1,
       weight: 0.1,
       price: 0,
       deliveryCharge: 0,
     },
+    // This is important to clear errors when the user corrects the input
+    shouldUnregister: false,
   });
+  
+  useEffect(() => {
+    form.trigger();
+  }, [])
 
   useEffect(() => {
     if (state.success && state.consignmentId) {
@@ -61,20 +67,24 @@ export default function NewGoodsPage() {
       });
       router.push(`/invoice/${state.consignmentId}`);
     } else if (!state.success && state.message) {
-        if(state.errors) {
-            state.errors.forEach(error => {
-                form.setError(error.path[0] as keyof z.infer<typeof ConsignmentSchema>, {
-                    type: 'manual',
-                    message: error.message
-                });
-            });
-        } else {
-             toast({
-                title: "Error",
-                description: state.message,
-                variant: "destructive",
-            });
-        }
+      // Clear previous errors
+      form.clearErrors();
+      // Set new errors from the server action state
+      if (state.errors) {
+        state.errors.forEach(error => {
+          form.setError(error.path[0] as keyof z.infer<typeof ConsignmentSchema>, {
+            type: 'manual',
+            message: error.message
+          });
+        });
+      } else {
+        // Only show a toast if there are no field-specific errors
+        toast({
+          title: "Error",
+          description: state.message,
+          variant: "destructive",
+        });
+      }
     }
   }, [state, router, toast, form]);
 
@@ -82,8 +92,13 @@ export default function NewGoodsPage() {
     <Form {...form}>
       <form
         ref={formRef} 
-        action={formAction} 
+        action={formAction}
         className="space-y-8"
+        // Use the form's handleSubmit which will trigger client-side validation first
+        onSubmit={form.handleSubmit(() => {
+          // Manually trigger the server action with form data
+          formAction(new FormData(formRef.current!));
+        })}
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
