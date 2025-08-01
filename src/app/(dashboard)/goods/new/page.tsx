@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useEffect, useActionState } from 'react';
+import { useEffect, useActionState, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
@@ -24,7 +24,7 @@ function SubmitButton() {
   return (
     <Button type="submit" disabled={pending} className="w-full">
       {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileText className="mr-2 h-4 w-4" />}
-      print the recipt with bar code to scan at next hub
+      Generate Invoice
     </Button>
   );
 }
@@ -32,7 +32,8 @@ function SubmitButton() {
 export default function NewGoodsPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const [state, formAction] = useActionState(createConsignmentAction, { success: false, message: null });
+  const [state, formAction] = useActionState(createConsignmentAction, { success: false, message: null, errors: undefined });
+  const formRef = useRef<HTMLFormElement>(null);
 
   const form = useForm<z.infer<typeof ConsignmentSchema>>({
     resolver: zodResolver(ConsignmentSchema),
@@ -60,18 +61,36 @@ export default function NewGoodsPage() {
         description: state.message,
       });
       router.push(`/invoice/${state.consignmentId}`);
-    } else if (state.message && !state.success) {
-      toast({
-        title: "Error",
-        description: state.message,
-        variant: "destructive",
-      });
+    } else if (!state.success && state.message) {
+        if(state.errors) {
+            state.errors.forEach(error => {
+                form.setError(error.path[0] as keyof z.infer<typeof ConsignmentSchema>, {
+                    type: 'manual',
+                    message: error.message
+                });
+            });
+        } else {
+             toast({
+                title: "Error",
+                description: state.message,
+                variant: "destructive",
+            });
+        }
     }
-  }, [state, router, toast]);
+  }, [state, router, toast, form]);
+  
+  const onFormSubmit = () => {
+    formRef.current?.requestSubmit();
+  }
 
   return (
     <Form {...form}>
-      <form action={formAction} className="space-y-8">
+      <form
+        ref={formRef} 
+        action={formAction} 
+        onSubmit={form.handleSubmit(() => formAction(new FormData(formRef.current!)))}
+        className="space-y-8"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
             <Card>
