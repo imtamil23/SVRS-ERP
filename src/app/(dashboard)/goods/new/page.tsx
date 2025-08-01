@@ -1,6 +1,8 @@
+
 'use client';
 
-import { useEffect, useActionState } from 'react';
+import { useEffect } from 'react';
+import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
@@ -36,8 +38,19 @@ export default function NewGoodsPage() {
   const form = useForm<z.infer<typeof ConsignmentSchema>>({
     resolver: zodResolver(ConsignmentSchema),
     defaultValues: {
+      senderName: '',
+      senderAddress: '',
+      senderPhone: '',
+      receiverName: '',
+      receiverAddress: '',
+      receiverPhone: '',
       fromLocation: 'Dharmapuri',
       toLocation: 'Bengaluru',
+      description: '',
+      quantity: 1,
+      weight: 0,
+      price: 0,
+      deliveryCharge: 0,
     },
   });
 
