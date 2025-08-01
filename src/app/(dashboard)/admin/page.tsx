@@ -40,10 +40,14 @@ export default function AdminPage() {
 
   const handleAddPlace = () => {
     if (newPlace.trim() && !places.includes(newPlace.trim())) {
-      setPlaces([...places, newPlace.trim()]);
+      setPlaces([...places, newPlace.trim()].sort());
       setNewPlace('');
       setIsDialogOpen(false);
     }
+  };
+
+  const handleDeletePlace = (placeToDelete: string) => {
+    setPlaces(places.filter(place => place !== placeToDelete));
   };
 
   return (
@@ -98,7 +102,7 @@ export default function AdminPage() {
                 <TableCell className="font-medium">{place}</TableCell>
                 <TableCell className="text-right space-x-2">
                   <Button variant="ghost" size="icon"><Edit className="h-4 w-4" /></Button>
-                  <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive"><Trash className="h-4 w-4" /></Button>
+                  <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => handleDeletePlace(place)}><Trash className="h-4 w-4" /></Button>
                 </TableCell>
               </TableRow>
             ))}
